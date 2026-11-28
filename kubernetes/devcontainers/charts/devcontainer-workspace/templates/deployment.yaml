@@ -93,24 +93,7 @@ spec:
             if [ -f /var/run/secrets/kubernetes.io/serviceaccount/token ]; then
               mkdir -p /home/vscode/.kube
               cat <<'EOF' > /home/vscode/.kube/config
-            apiVersion: v1
-            kind: Config
-            clusters:
-            - name: in-cluster
-              cluster:
-                server: https://kubernetes.default.svc:443
-                certificate-authority: /var/run/secrets/kubernetes.io/serviceaccount/ca.crt
-            contexts:
-            - name: in-cluster
-              context:
-                cluster: in-cluster
-                user: serviceaccount
-                namespace: default
-            current-context: in-cluster
-            users:
-            - name: serviceaccount
-              user:
-                tokenFile: /var/run/secrets/kubernetes.io/serviceaccount/token
+            {{- .Files.Get "files/in-cluster-kubeconfig.yaml" | trim | nindent 12 }}
             EOF
               chmod 600 /home/vscode/.kube/config
             fi
