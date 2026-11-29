@@ -36,7 +36,7 @@ spec:
           main:
             image:
               repository: registry.${name_service_dns_domain}/allenporter/supernote
-              tag: "6d99dd5"
+              tag: "7804ccb"
 
             env:
               - name: SUPERNOTE_PROXY_MODE
