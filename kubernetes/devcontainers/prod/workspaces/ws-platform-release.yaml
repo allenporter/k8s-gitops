@@ -48,6 +48,9 @@ spec:
           directory: repo-conformance
     storage:
       size: 30Gi
+    mesh:
+      profile: vault
+      allowUserInteractions: true
     resources:
       requests:
         cpu: "1"

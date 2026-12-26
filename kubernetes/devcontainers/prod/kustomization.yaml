@@ -13,6 +13,7 @@ resources:
   - workspaces/ws-home-assistant-release.yaml
   - workspaces/ws-calendar-release.yaml
   - workspaces/ws-platform-release.yaml
+  - workspaces/ws-devtools-release.yaml
   - workspaces/ws-home-assistant-llm-release.yaml
   - workspaces/ws-home-assistant-llm-gpu-release.yaml
   - workspaces/ws-personal-release.yaml

@@ -75,6 +75,10 @@ mesh:
   tokenReviewClusterRole: agy-mesh-tokenreview
   saPrefix: sa-
   peerPrefix: ws-
+  # Sidecar Sentinel permission profile: "vault" (strictly read-only) or "builder" (unprivileged coding pods).
+  profile: vault
+  # Allow inbound mesh conversations to pause for interactive UI approval prompts instead of failing closed.
+  allowUserInteractions: false
   # Hub-and-spoke default: spokes (including ws-platform) only accept inbound mesh traffic from ws-personal.
   allowedPeers:
     - ws-personal

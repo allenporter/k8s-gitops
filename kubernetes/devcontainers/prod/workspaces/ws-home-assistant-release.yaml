@@ -63,6 +63,8 @@ spec:
           directory: home-assistant-canvas
     storage:
       size: 50Gi
+    mesh:
+      profile: builder
     resources:
       requests:
         cpu: "1"

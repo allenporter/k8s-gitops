@@ -63,6 +63,8 @@ spec:
           directory: home-assistant-datasets
     storage:
       size: 40Gi
+    mesh:
+      profile: builder
     resources:
       requests:
         cpu: "1"

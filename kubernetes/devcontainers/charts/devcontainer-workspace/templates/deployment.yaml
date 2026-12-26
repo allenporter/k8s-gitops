@@ -78,8 +78,17 @@ spec:
         {{- end -}}
         {{- $meshEnv := list -}}
         {{- if and .Values.mesh .Values.mesh.enabled -}}
+          {{- $meshProfile := .Values.mesh.profile | default "vault" -}}
+          {{- if and (ne $meshProfile "vault") (ne $meshProfile "builder") -}}
+            {{- fail (printf "Invalid mesh.profile %q; expected 'vault' or 'builder'" $meshProfile) -}}
+          {{- end -}}
+          {{- if and .Values.serviceAccount.clusterAdmin (eq $meshProfile "builder") -}}
+            {{- fail "Refusing mesh.profile=builder on a serviceAccount.clusterAdmin=true workspace; keep privileged pods on mesh.profile=vault" -}}
+          {{- end -}}
           {{- $meshEnv = append $meshEnv (dict "name" "MESH_PEER_NAME" "value" (printf "ws-%s" .Values.workspaceName)) -}}
           {{- $meshEnv = append $meshEnv (dict "name" "MESH_PORT" "value" (printf "%v" (.Values.mesh.port | default 52432))) -}}
+          {{- $meshEnv = append $meshEnv (dict "name" "MESH_PROFILE" "value" $meshProfile) -}}
+          {{- $meshEnv = append $meshEnv (dict "name" "MESH_ALLOW_USER_INTERACTIONS" "value" (printf "%v" (.Values.mesh.allowUserInteractions | default false))) -}}
           {{- if .Values.mesh.allowedPeers -}}
             {{- $meshEnv = append $meshEnv (dict "name" "MESH_ALLOWED_PEERS" "value" (join "," .Values.mesh.allowedPeers)) -}}
           {{- end -}}

@@ -47,6 +47,8 @@ spec:
           directory: gcal_sync
     storage:
       size: 20Gi
+    mesh:
+      profile: builder
     resources:
       requests:
         cpu: "1"
