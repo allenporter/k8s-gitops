@@ -73,6 +73,8 @@ mesh:
   tokenExpirationSeconds: 3600
   tokenMountPath: /var/run/secrets/agy-mesh/token
   tokenReviewClusterRole: agy-mesh-tokenreview
+  saPrefix: sa-
+  peerPrefix: ws-
   # Hub-and-spoke default: spokes (including ws-platform) only accept inbound mesh traffic from ws-personal.
   allowedPeers:
     - ws-personal
