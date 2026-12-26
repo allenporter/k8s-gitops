@@ -45,6 +45,8 @@ builder:
 
 features:
   ghcr.io/devcontainers/features/github-cli:1: {}
+  ghcr.io/devcontainers-extra/features/ripgrep:1: {}
+  ghcr.io/devcontainers-extra/features/uv:1: {}
 
 resources:
   requests:
