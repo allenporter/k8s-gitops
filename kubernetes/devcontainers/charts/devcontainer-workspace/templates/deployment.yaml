@@ -75,7 +75,13 @@ spec:
         {{- if and (hasKey $rcOpts "hostname") $rcOpts.hostname -}}
           {{- $rcEnv = append $rcEnv (dict "name" "ANTIGRAVITY_HOSTNAME" "value" (printf "%v" $rcOpts.hostname)) -}}
         {{- end -}}
-        {{- $allEnv := concat $rcEnv (.Values.env | default list) -}}
+        {{- $defaultEnv := list (dict "name" "UV_LINK_MODE" "value" "copy") -}}
+        {{- range (.Values.env | default list) -}}
+          {{- if eq .name "UV_LINK_MODE" -}}
+            {{- $defaultEnv = list -}}
+          {{- end -}}
+        {{- end -}}
+        {{- $allEnv := concat $defaultEnv $rcEnv (.Values.env | default list) -}}
         {{- if $allEnv }}
         env:
           {{- toYaml $allEnv | nindent 10 }}
