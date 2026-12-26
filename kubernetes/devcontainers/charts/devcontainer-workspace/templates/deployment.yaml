@@ -88,6 +88,8 @@ spec:
             {{- $meshEnv = append $meshEnv (dict "name" "MESH_K8S_TOKEN_FILE" "value" (.Values.mesh.tokenMountPath | default "/var/run/secrets/agy-mesh/token")) -}}
             {{- $meshEnv = append $meshEnv (dict "name" "MESH_K8S_AUDIENCE" "value" (.Values.mesh.audience | default "agy-mesh")) -}}
             {{- $meshEnv = append $meshEnv (dict "name" "MESH_ALLOWED_NAMESPACE" "value" .Release.Namespace) -}}
+            {{- $meshEnv = append $meshEnv (dict "name" "MESH_SA_PREFIX" "value" (.Values.mesh.saPrefix | default "sa-")) -}}
+            {{- $meshEnv = append $meshEnv (dict "name" "MESH_PEER_PREFIX" "value" (.Values.mesh.peerPrefix | default "")) -}}
           {{- end -}}
         {{- end -}}
         {{- $defaultEnv := list (dict "name" "UV_LINK_MODE" "value" "copy") -}}
