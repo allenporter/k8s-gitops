@@ -21,8 +21,7 @@ spec:
     service:
       type: ClusterIP
       port: 5000
-    persistence:
-      enabled: true
+    persistence: true
     mountConfig: true
     configFiles:
       config.json: |-
