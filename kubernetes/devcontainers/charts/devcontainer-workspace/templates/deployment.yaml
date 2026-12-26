@@ -144,10 +144,10 @@ spec:
                 ' /home/vscode/.gemini/config/config.json > "${tmp_cfg}" && chmod 600 "${tmp_cfg}" && mv -f "${tmp_cfg}" /home/vscode/.gemini/config/config.json || rm -f "${tmp_cfg}"
               fi
             fi
-            if [ -x /workspaces/.persistent/bin/start-antigravity ]; then
-              /workspaces/.persistent/bin/start-antigravity >/tmp/start-antigravity.log 2>&1 &
-            elif [ -x /usr/local/bin/start-antigravity ]; then
+            if [ -x /usr/local/bin/start-antigravity ]; then
               /usr/local/bin/start-antigravity >/tmp/start-antigravity.log 2>&1 &
+            elif [ -x /workspaces/.persistent/bin/start-antigravity ]; then
+              /workspaces/.persistent/bin/start-antigravity >/tmp/start-antigravity.log 2>&1 &
             fi
             sleep infinity
         volumeMounts:
