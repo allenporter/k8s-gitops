@@ -8,6 +8,7 @@ resources:
   - devcontainers-dashboard.yaml
   - ws-personal-restic-secret.yaml
   - zot-builder-auth-secret.yaml
+  - agy-mesh-rbac.yaml
   - workspaces/ws-home-automation-release.yaml
   - workspaces/ws-home-assistant-release.yaml
   - workspaces/ws-calendar-release.yaml

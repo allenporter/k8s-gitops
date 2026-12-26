@@ -39,6 +39,14 @@ spec:
       ghcr.io/devcontainers/features/sshd:1: {}
     storage:
       size: 30Gi
+    mesh:
+      allowedPeers:
+        - ws-platform
+        - ws-home-assistant
+        - ws-home-assistant-llm
+        - ws-home-assistant-llm-gpu
+        - ws-home-automation
+        - ws-calendar
     backup:
       enabled: true
       schedule: "30 1 * * *"
