@@ -1,0 +1,20 @@
+{{- if and .Values.mesh .Values.mesh.enabled -}}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ws-{{ .Values.workspaceName }}-mesh
+  namespace: {{ .Release.Namespace }}
+  labels:
+    app: ws-{{ .Values.workspaceName }}
+    component: agy-mesh
+spec:
+  type: ClusterIP
+  ports:
+  - port: {{ .Values.mesh.port | default 52432 }}
+    targetPort: {{ .Values.mesh.port | default 52432 }}
+    protocol: TCP
+    name: agy-mesh
+  selector:
+    app: ws-{{ .Values.workspaceName }}
+{{- end }}

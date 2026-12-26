@@ -21,7 +21,8 @@ spec:
       {{- if .Values.runtimeClassName }}
       runtimeClassName: {{ .Values.runtimeClassName }}
       {{- end }}
-      {{- if .Values.serviceAccount.create }}
+      {{- $meshK8s := and .Values.mesh .Values.mesh.enabled (eq (.Values.mesh.authMode | default "k8s_token") "k8s_token") }}
+      {{- if or .Values.serviceAccount.create $meshK8s }}
       serviceAccountName: {{ .Values.serviceAccount.name | default (printf "sa-%s" .Values.workspaceName) }}
       {{- else if .Values.serviceAccount.name }}
       serviceAccountName: {{ .Values.serviceAccount.name }}
@@ -75,16 +76,36 @@ spec:
         {{- if and (hasKey $rcOpts "hostname") $rcOpts.hostname -}}
           {{- $rcEnv = append $rcEnv (dict "name" "ANTIGRAVITY_HOSTNAME" "value" (printf "%v" $rcOpts.hostname)) -}}
         {{- end -}}
+        {{- $meshEnv := list -}}
+        {{- if and .Values.mesh .Values.mesh.enabled -}}
+          {{- $meshEnv = append $meshEnv (dict "name" "MESH_PEER_NAME" "value" (printf "ws-%s" .Values.workspaceName)) -}}
+          {{- $meshEnv = append $meshEnv (dict "name" "MESH_PORT" "value" (printf "%v" (.Values.mesh.port | default 52432))) -}}
+          {{- if .Values.mesh.allowedPeers -}}
+            {{- $meshEnv = append $meshEnv (dict "name" "MESH_ALLOWED_PEERS" "value" (join "," .Values.mesh.allowedPeers)) -}}
+          {{- end -}}
+          {{- if $meshK8s -}}
+            {{- $meshEnv = append $meshEnv (dict "name" "MESH_AUTH_MODE" "value" "k8s_token") -}}
+            {{- $meshEnv = append $meshEnv (dict "name" "MESH_K8S_TOKEN_FILE" "value" (.Values.mesh.tokenMountPath | default "/var/run/secrets/agy-mesh/token")) -}}
+            {{- $meshEnv = append $meshEnv (dict "name" "MESH_K8S_AUDIENCE" "value" (.Values.mesh.audience | default "agy-mesh")) -}}
+            {{- $meshEnv = append $meshEnv (dict "name" "MESH_ALLOWED_NAMESPACE" "value" .Release.Namespace) -}}
+          {{- end -}}
+        {{- end -}}
         {{- $defaultEnv := list (dict "name" "UV_LINK_MODE" "value" "copy") -}}
         {{- range (.Values.env | default list) -}}
           {{- if eq .name "UV_LINK_MODE" -}}
             {{- $defaultEnv = list -}}
           {{- end -}}
         {{- end -}}
-        {{- $allEnv := concat $defaultEnv $rcEnv (.Values.env | default list) -}}
+        {{- $allEnv := concat $defaultEnv $rcEnv $meshEnv (.Values.env | default list) -}}
         {{- if $allEnv }}
         env:
           {{- toYaml $allEnv | nindent 10 }}
+        {{- end }}
+        {{- if and .Values.mesh .Values.mesh.enabled }}
+        ports:
+          - name: agy-mesh
+            containerPort: {{ .Values.mesh.port | default 52432 }}
+            protocol: TCP
         {{- end }}
         {{- if .Values.resources }}
         resources:
@@ -139,6 +160,11 @@ spec:
         - name: workspace-volume
           subPath: .persistent/config
           mountPath: /home/vscode/.config
+        {{- if $meshK8s }}
+        - name: agy-mesh-token
+          mountPath: /var/run/secrets/agy-mesh
+          readOnly: true
+        {{- end }}
       - name: ingress-bridge-sidecar
         image: alpine/socat:latest
         command:
@@ -161,3 +187,13 @@ spec:
       - name: workspace-volume
         persistentVolumeClaim:
           claimName: ws-{{ .Values.workspaceName }}-pvc
+      {{- if $meshK8s }}
+      - name: agy-mesh-token
+        projected:
+          defaultMode: 0440
+          sources:
+          - serviceAccountToken:
+              audience: {{ .Values.mesh.audience | default "agy-mesh" | quote }}
+              expirationSeconds: {{ .Values.mesh.tokenExpirationSeconds | default 3600 }}
+              path: token
+      {{- end }}

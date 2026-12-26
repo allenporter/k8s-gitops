@@ -65,6 +65,18 @@ tolerations: []
 runtimeClassName: ""
 env: []
 
+mesh:
+  enabled: true
+  port: 52432
+  authMode: k8s_token
+  audience: agy-mesh
+  tokenExpirationSeconds: 3600
+  tokenMountPath: /var/run/secrets/agy-mesh/token
+  tokenReviewClusterRole: agy-mesh-tokenreview
+  # Hub-and-spoke default: spokes (including ws-platform) only accept inbound mesh traffic from ws-personal.
+  allowedPeers:
+    - ws-personal
+
 serviceAccount:
   create: false
   name: ""
