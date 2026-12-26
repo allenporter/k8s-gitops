@@ -51,6 +51,8 @@ spec:
           directory: hass-openai-custom-conversation
     storage:
       size: 40Gi
+    mesh:
+      profile: builder
     resources:
       requests:
         cpu: "1"

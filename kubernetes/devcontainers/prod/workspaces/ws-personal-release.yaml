@@ -40,8 +40,11 @@ spec:
     storage:
       size: 30Gi
     mesh:
+      profile: vault
+      allowUserInteractions: false
       allowedPeers:
         - ws-platform
+        - ws-devtools
         - ws-home-assistant
         - ws-home-assistant-llm
         - ws-home-assistant-llm-gpu
