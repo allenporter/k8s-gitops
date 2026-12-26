@@ -15,9 +15,10 @@ spec:
         name: project-zot
         namespace: flux-system
   values:
-    persistence:
-      storageClass: "ceph-block"
-      size: "100Gi"
+    persistence: true
+    pvc:
+      create: false
+      name: zot-data
     ingress:
       enabled: true
       className: nginx-internal

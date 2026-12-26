@@ -12,5 +12,6 @@ resources:
 - ../base/rook-ceph
 - ../base/volsync
 - ../base/zot
+- zot-data-pvc.yaml
 - zot-htpasswd-secret.yaml
 - rook-ceph-cluster-values.yaml
