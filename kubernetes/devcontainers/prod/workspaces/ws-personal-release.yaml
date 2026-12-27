@@ -50,7 +50,6 @@ spec:
         - ws-home-assistant
         - ws-home-assistant-llm
         - ws-home-assistant-llm-gpu
-        - ws-home-automation
         - ws-calendar
     backup:
       enabled: true
