@@ -1,0 +1,70 @@
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: ws-supernote
+  namespace: devcontainers
+  annotations:
+    devcontainer.purpose: "Unprivileged Supernote & e-ink knowledge builder: supernote, home-assistant-supernote-cloud, and journal-assistant (supernote-api private; supernote-emulator pending)."
+spec:
+  releaseName: ws-supernote
+  chart:
+    spec:
+      chart: ./kubernetes/devcontainers/charts/devcontainer-workspace
+      reconcileStrategy: Revision
+      interval: 1m
+      sourceRef:
+        kind: GitRepository
+        name: flux-system
+        namespace: flux-system
+  interval: 1m
+  install:
+    disableWait: true
+    remediation:
+      retries: 3
+  upgrade:
+    disableWait: true
+  values:
+    workspaceName: supernote
+    global:
+      domainSuffix: "${name_service_dns_domain:=k8s.mrv.thebends.org}"
+      registry: "registry.k8s.mrv.thebends.org"
+      sshKeySecret: "ssh-public-keys"
+    features:
+      registry.k8s.mrv.thebends.org/devcontainers/antigravity-remote-control:1:
+        enableRemoteControl: true
+        enableLocalInterface: true
+        hostname: "supernote"
+      ghcr.io/devcontainers/features/github-cli:1: {}
+      ghcr.io/devcontainers/features/java:1: {}
+      ghcr.io/devcontainers/features/node:1: {}
+      ghcr.io/devcontainers/features/sshd:1: {}
+    git:
+      url: https://github.com/allenporter/supernote.git
+      directory: supernote
+      extraRepos:
+        - url: https://github.com/allenporter/home-assistant-supernote-cloud.git
+          directory: home-assistant-supernote-cloud
+        - url: https://github.com/allenporter/journal-assistant.git
+          directory: journal-assistant
+    # NOTE: allenporter/supernote-api is private, so clone it manually via `gh repo clone` after gh auth.
+    # NOTE: allenporter/supernote-emulator was not found on GitHub at creation time; add/clone it once published.
+    storage:
+      size: 40Gi
+    mesh:
+      profile: builder
+    resources:
+      requests:
+        cpu: "1"
+        memory: "4Gi"
+      limits:
+        memory: "12Gi"
+    nodeSelector:
+      kubernetes.io/hostname: "kapi02"
+    image:
+      repository: registry.k8s.mrv.thebends.org/devcontainers/supernote
+      tag: latest
+    builder:
+      enabled: true
+      cacheFrom:
+        - registry.k8s.mrv.thebends.org/devcontainers/devtools:latest
