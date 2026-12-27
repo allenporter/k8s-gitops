@@ -5,7 +5,7 @@ metadata:
   name: ws-platform
   namespace: devcontainers
   annotations:
-    devcontainer.purpose: "Platform engineering: k8s-gitops, devcontainer-features, and repo-conformance."
+    devcontainer.purpose: "Platform engineering: k8s-gitops."
 spec:
   releaseName: ws-platform
   chart:
@@ -41,11 +41,6 @@ spec:
     git:
       url: https://github.com/allenporter/k8s-gitops.git
       directory: k8s-gitops
-      extraRepos:
-        - url: https://github.com/allenporter/devcontainer-features.git
-          directory: devcontainer-features
-        - url: https://github.com/allenporter/repo-conformance.git
-          directory: repo-conformance
     storage:
       size: 30Gi
     mesh:
