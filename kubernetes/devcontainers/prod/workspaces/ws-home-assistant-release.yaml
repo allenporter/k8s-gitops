@@ -61,6 +61,12 @@ spec:
           directory: python-google-photos-library-api
         - url: https://github.com/allenporter/home-assistant-canvas.git
           directory: home-assistant-canvas
+        - url: https://github.com/allenporter/esphome-projects.git
+          directory: esphome-projects
+        - url: https://github.com/allenporter/esphome-ikea-led-matrix.git
+          directory: esphome-ikea-led-matrix
+        - url: https://github.com/allenporter/home-assistant-config.git
+          directory: home-assistant-config
     storage:
       size: 50Gi
     mesh:
