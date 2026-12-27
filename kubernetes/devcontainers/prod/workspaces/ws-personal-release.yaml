@@ -45,6 +45,8 @@ spec:
       allowedPeers:
         - ws-platform
         - ws-devtools
+        - ws-supernote
+        - ws-ai
         - ws-home-assistant
         - ws-home-assistant-llm
         - ws-home-assistant-llm-gpu
