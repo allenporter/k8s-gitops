@@ -5,7 +5,7 @@ metadata:
   name: ws-ai
   namespace: devcontainers
   annotations:
-    devcontainer.purpose: "Unprivileged Home Assistant Local AI & evals builder (GPU): home-assistant-datasets, synthetic-home, laya, typesafe, google-adk (archived), and rulebook (archived)."
+    devcontainer.purpose: "Unprivileged Home Assistant Local AI & evals builder (GPU): home-assistant-datasets, synthetic-home, laya, and typesafe."
 spec:
   releaseName: ws-ai
   chart:
@@ -54,12 +54,6 @@ spec:
         # Renamed from allenporter/home-assistant-jev
         - url: https://github.com/allenporter/home-assistant-typesafe.git
           directory: home-assistant-typesafe
-        # Archived upstream; retained during migration/soak
-        - url: https://github.com/allenporter/home-assistant-google-adk.git
-          directory: home-assistant-google-adk
-        # Archived upstream; retained during migration/soak
-        - url: https://github.com/allenporter/home-assistant-rulebook.git
-          directory: home-assistant-rulebook
     storage:
       size: 40Gi
     mesh:
