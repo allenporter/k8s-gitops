@@ -48,8 +48,6 @@ spec:
         - ws-supernote
         - ws-ai
         - ws-home-assistant
-        - ws-home-assistant-llm
-        - ws-home-assistant-llm-gpu
         - ws-calendar
     backup:
       enabled: true

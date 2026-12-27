@@ -15,6 +15,4 @@ resources:
   - workspaces/ws-devtools-release.yaml
   - workspaces/ws-supernote-release.yaml
   - workspaces/ws-ai-release.yaml
-  - workspaces/ws-home-assistant-llm-release.yaml
-  - workspaces/ws-home-assistant-llm-gpu-release.yaml
   - workspaces/ws-personal-release.yaml
