@@ -36,6 +36,10 @@ spec:
         value: "all"
       - name: NVIDIA_DRIVER_CAPABILITIES
         value: "all"
+    envFrom:
+      - secretRef:
+          name: devcontainers-git-identity
+          optional: true
     features:
       registry.k8s.mrv.thebends.org/devcontainers/antigravity-remote-control:1:
         enableRemoteControl: true

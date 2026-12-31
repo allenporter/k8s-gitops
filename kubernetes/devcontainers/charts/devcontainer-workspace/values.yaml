@@ -64,6 +64,7 @@ nodeSelector: {}
 tolerations: []
 runtimeClassName: ""
 env: []
+envFrom: []
 
 mesh:
   enabled: true

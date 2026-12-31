@@ -30,6 +30,10 @@ spec:
       domainSuffix: "${name_service_dns_domain:=k8s.mrv.thebends.org}"
       registry: "registry.k8s.mrv.thebends.org"
       sshKeySecret: "ssh-public-keys"
+    envFrom:
+      - secretRef:
+          name: devcontainers-git-identity
+          optional: true
     features:
       registry.k8s.mrv.thebends.org/devcontainers/antigravity-remote-control:1:
         enableRemoteControl: true
