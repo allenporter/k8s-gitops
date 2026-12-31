@@ -112,6 +112,10 @@ spec:
         env:
           {{- toYaml $allEnv | nindent 10 }}
         {{- end }}
+        {{- if .Values.envFrom }}
+        envFrom:
+          {{- toYaml .Values.envFrom | nindent 10 }}
+        {{- end }}
         {{- if and .Values.mesh .Values.mesh.enabled }}
         ports:
           - name: agy-mesh
