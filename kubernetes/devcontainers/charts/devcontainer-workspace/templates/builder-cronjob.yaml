@@ -21,8 +21,19 @@ spec:
       ttlSecondsAfterFinished: 86400
       {{- end }}
       template:
+        metadata:
+          labels:
+            app: build-{{ .Values.workspaceName }}
+            app.kubernetes.io/component: container-builder
         spec:
+          {{- $builderAffinity := .Values.builder.affinity | default .Values.global.builder.affinity }}
+          {{- $builderResources := .Values.builder.resources | default .Values.global.builder.resources }}
+          {{- $dindResources := .Values.builder.dindResources | default .Values.global.builder.dindResources }}
           restartPolicy: Never
+          {{- with $builderAffinity }}
+          affinity:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
           initContainers:
           - name: dind
             image: {{ .Values.global.builder.dindImage | quote }}
@@ -30,11 +41,19 @@ spec:
             env:
             - name: DOCKER_TLS_CERTDIR
               value: ""
+            {{- with $dindResources }}
+            resources:
+              {{- toYaml . | nindent 14 }}
+            {{- end }}
             securityContext:
               privileged: true
           containers:
           - name: builder
             image: {{ .Values.global.builder.image | quote }}
+            {{- with $builderResources }}
+            resources:
+              {{- toYaml . | nindent 14 }}
+            {{- end }}
             command: ["/bin/sh", "-c"]
             args:
             - |
