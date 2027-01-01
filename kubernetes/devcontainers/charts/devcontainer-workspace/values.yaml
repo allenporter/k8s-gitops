@@ -11,6 +11,15 @@ global:
     image: node:24-bookworm-slim
     dindImage: docker:29-dind
     registryAuthSecret: zot-builder-auth
+    affinity: {}
+    resources:
+      requests:
+        cpu: 500m
+        memory: 1Gi
+    dindResources:
+      requests:
+        cpu: 500m
+        memory: 1Gi
 
 ingress:
   className: nginx-internal
@@ -42,6 +51,9 @@ builder:
   cacheFrom: []
   backoffLimit: 1
   ttlSecondsAfterFinished: 86400
+  affinity: {}
+  resources: {}
+  dindResources: {}
 
 features:
   ghcr.io/devcontainers/features/github-cli:1: {}

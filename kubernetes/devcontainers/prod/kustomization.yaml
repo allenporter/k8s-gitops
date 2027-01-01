@@ -17,3 +17,48 @@ resources:
   - workspaces/ws-supernote-release.yaml
   - workspaces/ws-ai-release.yaml
   - workspaces/ws-personal-release.yaml
+patches:
+  - target:
+      kind: HelmRelease
+    patch: |-
+      apiVersion: helm.toolkit.fluxcd.io/v2
+      kind: HelmRelease
+      metadata:
+        name: all
+      spec:
+        values:
+          global:
+            builder:
+              affinity:
+                nodeAffinity:
+                  requiredDuringSchedulingIgnoredDuringExecution:
+                    nodeSelectorTerms:
+                      - matchExpressions:
+                          - key: kubernetes.io/hostname
+                            operator: NotIn
+                            values:
+                              - kapi01
+                  preferredDuringSchedulingIgnoredDuringExecution:
+                    - weight: 60
+                      preference:
+                        matchExpressions:
+                          - key: kubernetes.io/hostname
+                            operator: In
+                            values:
+                              - kube01
+                    - weight: 40
+                      preference:
+                        matchExpressions:
+                          - key: kubernetes.io/hostname
+                            operator: In
+                            values:
+                              - kapi02
+                podAntiAffinity:
+                  preferredDuringSchedulingIgnoredDuringExecution:
+                    - weight: 100
+                      podAffinityTerm:
+                        labelSelector:
+                          matchLabels:
+                            app.kubernetes.io/component: container-builder
+                        namespaceSelector: {}
+                        topologyKey: kubernetes.io/hostname
