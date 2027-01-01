@@ -88,3 +88,6 @@ serviceAccount:
   create: false
   name: ""
   clusterAdmin: false
+  kubeconfig:
+    enabled: false
+    namespace: default
