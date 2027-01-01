@@ -55,6 +55,12 @@ spec:
       size: 30Gi
     mesh:
       profile: builder
+      allowedPeers:
+        - ws-personal
+        - ws-calendar
+        - ws-home-assistant
+        - ws-supernote
+        - ws-ai
     resources:
       requests:
         cpu: "1"

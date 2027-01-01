@@ -62,6 +62,9 @@ spec:
       size: 40Gi
     mesh:
       profile: builder
+      allowedPeers:
+        - ws-personal
+        - ws-devtools
     resources:
       requests:
         cpu: "1"
