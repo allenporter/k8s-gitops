@@ -71,3 +71,7 @@ spec:
       enabled: true
       cacheFrom:
         - registry.k8s.mrv.thebends.org/devcontainers/personal:latest
+    serviceAccount:
+      kubeconfig:
+        enabled: true
+        namespace: caldav-test

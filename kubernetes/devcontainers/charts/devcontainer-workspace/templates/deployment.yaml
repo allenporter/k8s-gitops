@@ -131,11 +131,13 @@ spec:
         - |
             mkdir -p /workspaces/.persistent/config /workspaces/.persistent/gemini /workspaces/.persistent/keyrings /workspaces/.persistent/bin
             ln -sfn /workspaces/.persistent /workspaces/.persistent_vscode
-            {{- if .Values.serviceAccount.clusterAdmin }}
+            {{- $kubeconfigEnabled := or .Values.serviceAccount.clusterAdmin (and .Values.serviceAccount.kubeconfig .Values.serviceAccount.kubeconfig.enabled) }}
+            {{- $kubeconfigNamespace := (and .Values.serviceAccount.kubeconfig .Values.serviceAccount.kubeconfig.namespace) | default "default" }}
+            {{- if $kubeconfigEnabled }}
             if [ -f /var/run/secrets/kubernetes.io/serviceaccount/token ]; then
               mkdir -p /home/vscode/.kube
               cat <<'EOF' > /home/vscode/.kube/config
-            {{- .Files.Get "files/in-cluster-kubeconfig.yaml" | trim | nindent 12 }}
+            {{- .Files.Get "files/in-cluster-kubeconfig.yaml" | trim | replace "namespace: default" (printf "namespace: %s" $kubeconfigNamespace) | nindent 12 }}
             EOF
               chmod 600 /home/vscode/.kube/config
             fi
